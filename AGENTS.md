@@ -21,7 +21,8 @@ duplicating policies, runbooks or session notes here.
 - [apps/github/](apps/github/): protected saved-plan workflow entry points.
 - [apps/amp/](apps/amp/) and [.agents/](.agents/): Amp CLI and orb lifecycle hooks.
 - [tf/](tf/): this repository's deployment root.
-- [.github/workflows/](.github/workflows/): CI and protected deployment workflows.
+- [.github/workflows/](.github/workflows/): CI and protected deployment workflows;
+  [credential readers](.github/workflows/AGENTS.md).
 
 ## Deployment instructions
 

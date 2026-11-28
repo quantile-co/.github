@@ -19,7 +19,7 @@ module "hindsight" {
 
 # trivy:ignore:AVD-GIT-0001
 module "gh" {
-  source = "git::https://github.com/quantile-co/factory.git//tf/modules/project/github?ref=d11aca2ddb613ba40699f75df42e2c597b543688"
+  source = "git::https://github.com/quantile-co/factory.git//tf/modules/project/github?ref=f038b5f9d06666e553f094583e6c965be783b4bf"
 
   allowed_action_patterns = [
     "quantile-co/factory/.github/workflows/*@*",
