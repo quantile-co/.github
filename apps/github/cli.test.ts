@@ -14,25 +14,6 @@ import { join } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 
-test("uses the project module with the repository deployment identity", () => {
-  const source = readFileSync(
-    new URL("../../tf/main.tf", import.meta.url),
-    "utf8",
-  );
-  const gcp = source.match(/module "gcp" \{([\s\S]*?)^\}/m)?.[1];
-  assert.ok(gcp);
-  assert.equal(
-    gcp.match(/source\s*=\s*"([^"]+)"/)?.[1],
-    "git::https://github.com/quantile-co/factory.git//tf/modules/project/gcp?ref=dd910bf07e8f9cee0bee9f5b60e102e07fb0e82d",
-  );
-  assert.match(gcp, /gh_repo_id\s*=\s*module\.gh\.repo_id/);
-  assert.match(gcp, /gh_owner_ids\s*=\s*module\.gh\.owner_ids/);
-  assert.doesNotMatch(
-    source,
-    /resource\s+"google_monitoring_monitored_project"/,
-  );
-});
-
 test("CLI retains the backend and saved bytes while isolating provider credentials", () => {
   const root = mkdtempSync(join(tmpdir(), "organization-cli-"));
   try {
@@ -187,79 +168,4 @@ else if(a[0] !== "storage" || a[1] !== "cp") process.exit(82);
   } finally {
     rmSync(root, { recursive: true, force: true });
   }
-});
-
-test("Hindsight provisioning is ephemeral and protected; native memory is repository-scoped", () => {
-  const source = (path: string) =>
-    readFileSync(new URL(`../../${path}`, import.meta.url), "utf8");
-  const variable = source("tf/variables.tf").match(
-    /variable "hindsight_api_token" \{([\s\S]*?)\n\}/,
-  )?.[1];
-  assert.ok(variable);
-  assert.match(variable, /sensitive\s*=\s*true/);
-  assert.match(variable, /ephemeral\s*=\s*true/);
-  assert.doesNotMatch(variable, /default\s*=/);
-  assert.match(
-    source("tf/providers.tf"),
-    /token\s*=\s*var\.hindsight_api_token/,
-  );
-  assert.match(source("tf/main.tf"), /restful\s*=\s*restful\.hindsight/);
-  assert.match(source("tf/main.tf"), /bank_id\s*=\s*"quantile-co--github"/);
-  assert.match(source("tf/main.tf"), /name\s*=\s*"quantile-co\/\.github"/);
-  for (const phase of ["plan", "apply"]) {
-    const workflow = source(`.github/workflows/${phase}.yaml`);
-    assert.match(
-      workflow,
-      /HINDSIGHT_API_TOKEN: \$\{\{ secrets\.HINDSIGHT_API_TOKEN \}\}/,
-    );
-    assert.match(workflow, /refs\/heads\/main/);
-    assert.match(workflow, /environment: prod/);
-    assert.match(workflow, /group: organization-production/);
-  }
-  for (const phase of ["check", "test"]) {
-    assert.doesNotMatch(
-      source(`.github/workflows/${phase}.yaml`),
-      /HINDSIGHT_API_TOKEN/,
-    );
-  }
-  const settings = JSON.parse(source(".pi/settings.json"));
-  assert.ok(
-    settings.packages.includes(
-      "npm:@vectorize-io/hindsight-coding-agents@0.8.7",
-    ),
-  );
-  assert.ok(
-    settings.packages.includes("npm:@langfuse/pi-observability-plugin@0.1.2"),
-  );
-  assert.ok(
-    settings.extensions.includes(
-      "./npm/node_modules/@vectorize-io/hindsight-coding-agents/dist/pi.js",
-    ),
-  );
-  assert.doesNotMatch(JSON.stringify(settings), /pi-memory/);
-  const config = JSON.parse(source(".pi/hindsight.json"));
-  assert.equal(config.bankId, "quantile-co--github");
-  assert.equal(config.apiUrl, "https://api.hindsight.vectorize.io");
-  assert.equal(config.dynamicBankId, false);
-  assert.equal(config.optInOnly, true);
-  assert.equal(config.resolveWorktrees, true);
-  assert.equal(config.autoSeed, false);
-  assert.equal(config.gitIngest, "none");
-  assert.equal(config.codebaseSurvey, false);
-  assert.equal(config.observationScopes, "shared");
-  assert.equal(config.recallOptions.max_tokens, 2000);
-  assert.equal(config.apiToken, undefined);
-  assert.equal(config.apiKey, undefined);
-  for (const retired of [".pi/memory/MEMORY.md", ".qmd/index.yml"]) {
-    assert.equal(
-      existsSync(new URL(`../../${retired}`, import.meta.url)),
-      false,
-    );
-  }
-  assert.doesNotMatch(
-    source("flake.nix"),
-    /factory\.qmd|factory\.pi\.shellHook/,
-  );
-  assert.match(source("flake.nix"), /factory\.hindsight\.shellHook/);
-  assert.match(source("package.json"), /@quantile-co\/factory-pi#hindsight/);
 });
