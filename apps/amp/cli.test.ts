@@ -20,7 +20,7 @@ mock.module("@quantile-co/factory-amp", {
 });
 const { cli } = await import("./cli.ts");
 
-test("delegates this repository and replaces only retired Factory plugins with its unified bundle", async () => {
+test("upgrades the consumer plugin installation without overwriting unrelated plugins", async () => {
   const temporary = mkdtempSync(join(tmpdir(), "amp-cli-"));
   const previous = process.env.XDG_CONFIG_HOME;
   process.env.XDG_CONFIG_HOME = temporary;
@@ -53,28 +53,31 @@ test("delegates this repository and replaces only retired Factory plugins with i
       readFileSync(join(directory, "unrelated.js"), "utf8"),
       "unrelated",
     );
-    await cli.parseAsync(
-      ["resume", "--directory", "/disposable/repo", "--thread", "test-thread"],
-      { from: "user" },
-    );
-    assert.deepEqual(resume.mock.calls[0].arguments, [
-      { repository: "quantile-co/.github", thread: "test-thread" },
-      "/disposable/repo",
-    ]);
-    await cli.parseAsync(
-      ["connect", "--thread", "test-thread", "--title", "Manual test"],
-      { from: "user" },
-    );
-    assert.deepEqual(connect.mock.calls[0].arguments, [
-      {
-        repository: "quantile-co/.github",
-        thread: "test-thread",
-        title: "Manual test",
-      },
-    ]);
   } finally {
     if (previous === undefined) delete process.env.XDG_CONFIG_HOME;
     else process.env.XDG_CONFIG_HOME = previous;
     rmSync(temporary, { recursive: true, force: true });
   }
+});
+
+test("delegates resume and connect with this repository identity", async () => {
+  await cli.parseAsync(
+    ["resume", "--directory", "/disposable/repo", "--thread", "test-thread"],
+    { from: "user" },
+  );
+  assert.deepEqual(resume.mock.calls[0].arguments, [
+    { repository: "quantile-co/.github", thread: "test-thread" },
+    "/disposable/repo",
+  ]);
+  await cli.parseAsync(
+    ["connect", "--thread", "test-thread", "--title", "Manual test"],
+    { from: "user" },
+  );
+  assert.deepEqual(connect.mock.calls[0].arguments, [
+    {
+      repository: "quantile-co/.github",
+      thread: "test-thread",
+      title: "Manual test",
+    },
+  ]);
 });
