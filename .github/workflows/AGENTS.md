@@ -8,7 +8,7 @@ lists the readers declared in source, not the effective settings on GitHub.
 | Check / All | Pull requests and pushes, including main; manual dispatch | Checkout only: ephemeral token with `contents: read`, not persisted. |
 | Test / All | Manual dispatch on main | Same as Check. Neither workflow requests an environment, OIDC, reusable secrets or shared cache storage. |
 | GitHub Code Quality | Schedule or manual dispatch on main, `prod` | Checkout and the tracking CLI use the job token: read contents and findings, write issues. No reusable secret. |
-| Plan and Apply | Manual infrastructure dispatch on main, `prod` | Cloud authentication uses OIDC; Cachix reads `CACHIX_AUTH_TOKEN`; the provider task reads `GH_REPO_TOKEN` and `HINDSIGHT_API_TOKEN`. |
+| Plan and Apply | Manual infrastructure dispatch on main, `prod` | Cloud authentication uses OIDC; Cachix reads `CACHIX_AUTH_TOKEN`; the provider task reads `GH_REPO_TOKEN`. |
 
 Plan and Apply also read the nonsecret variables `GCP_PROJECT_ID`,
 `GCP_WIF_PROVIDER`, `GCP_TF_STATE_BUCKET` and `GCP_WIF_POOL`. Apply takes the
