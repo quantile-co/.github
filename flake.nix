@@ -53,7 +53,6 @@
               url = "https://raw.githubusercontent.com/quantile-co/factory/1ead65dc2696e4d6647be54ab11124f3a8897e27/etc/pi/settings.json";
               hash = "sha256-FWmgtrJoSpNpp28SHFqsjn32XqZdjgawKeW2qaOePA0=";
             };
-            hindsight.bankId = "quantile-co--github";
             github.workflows = {
               context = "public";
               layers = [ "infrastructure" ];
@@ -65,7 +64,6 @@
             flake.devShell = {
               shellHook = lib.concatStringsSep "\n" [
                 factory.files.shellHook
-                factory.hindsight.shellHook
                 factory.otelcol-contrib.shellHook
               ];
               packages = [
@@ -102,7 +100,6 @@
                 factory.otelcol-contrib.package
                 factory.langfuse.package
                 factory.pi.package
-                factory.hindsight.package
                 factory.prek.package
                 factory.prek.tools.package
                 factory.dependabot.check.package
@@ -209,8 +206,7 @@
               ".github/workflows/plan.yaml" = copy (workflow "plan");
               ".github/workflows/apply.yaml" = copy (workflow "apply");
               ".github/dependabot.yml" = copy dependabotFile;
-              ".pi/settings.json" = copy factory.hindsight.piSettingsFile;
-              ".pi/hindsight.json" = copy factory.hindsight.configFile;
+              ".pi/settings.json" = copy factory.pi.settingsFile;
               ".semgrep/tf" = copy (factory.semgrep.rulesDir + "/tf");
               ".semgrep/tests/tf" = copy (factory.semgrep.test.fixturesDir + "/tf");
               ".semgrep/packs/typescript.yaml" = copy factory.semgrep.packs.typescript;

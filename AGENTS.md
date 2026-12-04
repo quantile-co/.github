@@ -3,12 +3,8 @@
 This is the public `quantile-co/.github` repository, not an application's
 `.github/` directory.
 
-Repository memory: [Hindsight workflow](.agents/skills/hindsight/SKILL.md) and
-[native configuration](.pi/hindsight.json).
-
 **Maintain this file as a lightweight navigation index.** Only add or update
-pointers to repository entry points. Link to the Hindsight workflow rather than
-duplicating policies, runbooks or session notes here.
+pointers to repository entry points. Keep policies, runbooks and session notes out of this index.
 
 ## Repository map
 
