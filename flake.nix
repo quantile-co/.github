@@ -2,7 +2,7 @@
   description = "Quantile organization profile";
 
   inputs = {
-    factory.url = "github:quantile-co/factory/fb1841a84bc720a179b7ef3406021f1137215af3";
+    factory.url = "github:quantile-co/factory/24488e67bdcd0554da98e1541f66ed62170bd0a6";
     nixpkgs.follows = "factory/nixpkgs";
   };
 
@@ -62,10 +62,7 @@
               github-code-quality = factory.github.codeQuality.package;
             };
             flake.devShell = {
-              shellHook = lib.concatStringsSep "\n" [
-                factory.files.shellHook
-                factory.otelcol-contrib.shellHook
-              ];
+              inherit (factory.files) shellHook;
               packages = [
                 pkgs.bash
                 pkgs.coreutils
@@ -91,13 +88,10 @@
                 pkgs.typos
                 pkgs.vale
                 pkgs.yamllint
-                agents.herdr
                 agents.amp
                 agents.hunk
                 pkgs.clickhouse
-                inputs.factory.packages.${pkgs.stdenv.hostPlatform.system}.tailscale
                 factory.clickhousectl.package
-                factory.otelcol-contrib.package
                 factory.langfuse.package
                 factory.pi.package
                 factory.prek.package
@@ -163,6 +157,8 @@
               };
               ".gitignore" = copy factory.git.ignoreFile;
               ".envrc" = copy factory.direnv.configFile;
+              ".agents/setup" = copy factory.amp.setupFile;
+              ".agents/resume" = copy factory.amp.resumeFile;
               ".husky/pre-push" = copy factory.husky.prePushFile;
               ".editorconfig" = copy factory.editorconfig.configFile;
               ".editorconfig-checker.json" = copy factory.editorconfig.checker.configFile;
