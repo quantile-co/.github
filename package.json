@@ -15,7 +15,7 @@
     "github:apply": "tsx apps/github/cli.ts apply"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.8",
+    "@biomejs/biome": "2.6.9",
     "@quantile-co/factory-pi": "0.1.13",
     "@types/node": "26.6.6",
     "husky": "9.1.7",
