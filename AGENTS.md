@@ -12,15 +12,10 @@ pointers to repository entry points. Keep policies, runbooks and session notes o
 - [profile/README.md](profile/README.md): approved public organization profile.
 - [.envrc](.envrc): trusted direnv entry into the pinned shell.
 - [flake.nix](flake.nix): Factory input, packages and development files.
-- [package.json](package.json): workspace tasks and explicit skill synchronization.
+- [package.json](package.json): workspace tasks.
 - [apps/repo/](apps/repo/): repository checks, fixes and tests.
 - [apps/github/](apps/github/): protected saved-plan workflow entry points.
 - [.agents/](.agents/): Factory-managed Amp orb setup and resume hooks.
 - [tf/](tf/): this repository's deployment root.
 - [.github/workflows/](.github/workflows/): CI and protected deployment workflows;
   [credential readers](.github/workflows/AGENTS.md).
-
-## Deployment instructions
-
-- Existing installation: [deploy](.agents/skills/deploy/SKILL.md).
-- Confirmed new installation: [day-zero-deploy](.agents/skills/day-zero-deploy/SKILL.md).

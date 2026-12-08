@@ -6,8 +6,7 @@
   <p><em>Quantile organization profile</em></p>
   <p>
     <a href="#prerequisites">Prerequisites</a> ·
-    <a href="#development">Development</a> ·
-    <a href="#skills">Skills</a>
+    <a href="#development">Development</a>
   </p>
 </div>
 
@@ -31,7 +30,6 @@ direnv allow
 
 ```sh
 pnpm install --frozen-lockfile
-pnpm run skills:sync
 ```
 
 ### Checks
@@ -46,19 +44,3 @@ pnpm run fix
 ```sh
 pnpm test
 ```
-
-## Skills
-
-Run from this repository with Pi.
-
-- **Day Zero deployment**
-
-  ```sh
-  pi "/skill:day-zero-deploy"
-  ```
-
-- **Steady-state deployment**
-
-  ```sh
-  pi "/skill:deploy"
-  ```
