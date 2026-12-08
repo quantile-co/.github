@@ -34,18 +34,10 @@
             pkgs.writeText "${name}.yaml" (
               builtins.replaceStrings [ marker ] [ "group: organization-production" ] source
             );
-          dependabotFile = pkgs.writeText "dependabot.yml" (
-            builtins.replaceStrings [ "directory: /tf/infrastructure" ] [ "directory: /tf" ] (
-              builtins.readFile (
-                factory.dependabot.withUpdates [
-                  "github-actions"
-                  "npm"
-                  "opentofu"
-                  "nix"
-                ]
-              )
-            )
-          );
+          renovateFile = pkgs.fetchurl {
+            url = "https://raw.githubusercontent.com/quantile-co/factory/6dc75b8b7ce4f3a738a10819776b2bcf0ac98a7a/etc/renovate/renovate.json";
+            hash = "sha256-KH8VtRZ+yN3wv0t86aBwN32f8PU4RQQlMu9JWA2hj5Y=";
+          };
         in
         {
           quantile-co.factory = {
@@ -96,7 +88,6 @@
                 factory.pi.package
                 factory.prek.package
                 factory.prek.tools.package
-                factory.dependabot.check.package
                 factory.prek.check.package
                 factory.nixfmt.check.package
                 factory.deadnix.check.package
@@ -201,7 +192,7 @@
               ".github/workflows/test.yaml" = copy factory.github.workflows.test.configFile;
               ".github/workflows/plan.yaml" = copy (workflow "plan");
               ".github/workflows/apply.yaml" = copy (workflow "apply");
-              ".github/dependabot.yml" = copy dependabotFile;
+              ".github/renovate.json" = copy renovateFile;
               ".pi/settings.json" = copy factory.pi.settingsFile;
               ".semgrep/tf" = copy (factory.semgrep.rulesDir + "/tf");
               ".semgrep/tests/tf" = copy (factory.semgrep.test.fixturesDir + "/tf");
