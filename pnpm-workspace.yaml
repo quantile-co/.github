@@ -1,8 +1,5 @@
 allowBuilds:
   esbuild: false
-# Exact versions of the reviewed, checksum-verified Factory release.
-minimumReleaseAgeExclude:
-  - '@quantile-co/factory-otel@0.5.0'
 packages:
   - apps/*
 verifyDepsBeforeRun: false
