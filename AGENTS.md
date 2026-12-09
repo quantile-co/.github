@@ -17,5 +17,4 @@ pointers to repository entry points. Keep policies, runbooks and session notes o
 - [apps/github/](apps/github/): protected saved-plan workflow entry points.
 - [.agents/](.agents/): Factory-managed Amp orb setup and resume hooks.
 - [tf/](tf/): this repository's deployment root.
-- [.github/workflows/](.github/workflows/): CI and protected deployment workflows;
-  [credential readers](.github/workflows/AGENTS.md).
+- [.github/workflows/](.github/workflows/): CI and protected deployment workflows.
