@@ -2,7 +2,7 @@
   description = "Quantile organization profile";
 
   inputs = {
-    factory.url = "github:quantile-co/factory/8d29e536ac9e3674be6609a4120de43131121317";
+    factory.url = "github:quantile-co/factory/9cde16754f7dd283280d9ea6e521cff82bccc555";
     nixpkgs.follows = "factory/nixpkgs";
   };
 
@@ -24,31 +24,15 @@
             inherit source;
             mode = "copy";
           };
-          workflow =
-            name:
-            let
-              source = builtins.readFile factory.github.workflows.${name}.configFile;
-              marker = "group: factory-production";
-            in
-            assert lib.assertMsg (lib.hasInfix marker source) "Organization workflow concurrency changed";
-            pkgs.writeText "${name}.yaml" (
-              builtins.replaceStrings [ marker ] [ "group: organization-production" ] source
-            );
-          renovateFile = pkgs.fetchurl {
-            url = "https://raw.githubusercontent.com/quantile-co/factory/6dc75b8b7ce4f3a738a10819776b2bcf0ac98a7a/etc/renovate/renovate.json";
-            hash = "sha256-KH8VtRZ+yN3wv0t86aBwN32f8PU4RQQlMu9JWA2hj5Y=";
-          };
         in
         {
           quantile-co.factory = {
             nixcache.publicKey = "quantile-co-nix-1:yta4fRrxneMltwNdE96I8yVACRYREZaP9qarCINA2HU=";
-            github.workflows = {
-              context = "public";
-              layers = [ "infrastructure" ];
-            };
+            github.workflows.context = "public";
             flake.packages = {
               direnv = pkgs.direnv;
               github-code-quality = factory.github.codeQuality.package;
+              renovate = factory.renovate.package;
             };
             flake.devShell = {
               inherit (factory.files) shellHook;
@@ -64,9 +48,7 @@
                 pkgs.nodejs_24
                 pkgs.pnpm
                 pkgs.gh
-                pkgs.google-cloud-sdk
-                pkgs.opentofu
-                pkgs.tflint
+                pkgs.namespace-cli
                 pkgs.actionlint
                 pkgs.gitleaks
                 pkgs.semgrep
@@ -103,11 +85,6 @@
                 factory.yamllint.check.package
                 factory.taplo.check.package
                 factory.taplo.format.package
-                factory.opentofu.nonempty.package
-                factory.opentofu.format.package
-                factory.opentofu.check.package
-                factory.tflint.check.package
-                factory.opentofu.fix.package
                 factory.nixfmt.fix.package
                 factory.shfmt.fix.package
                 factory.taplo.fix.package
@@ -155,7 +132,6 @@
               ".gitleaks.toml" = copy factory.gitleaks.configFile;
               ".cz.toml" = copy factory.commitizen.configFile;
               ".shellcheckrc" = copy factory.shellcheck.configFile;
-              ".tflint.hcl" = copy factory.tflint.configFile;
               "statix.toml" = copy (
                 pkgs.writeText "statix.toml" ''
                   disabled = ["manual_inherit_from"]
@@ -187,13 +163,9 @@
               ".github/workflows/check.yaml" = copy factory.github.workflows.check.configFile;
               ".github/workflows/github-code-quality.yaml" = copy factory.github.workflows.codeQuality.configFile;
               ".github/workflows/test.yaml" = copy factory.github.workflows.test.configFile;
-              ".github/workflows/plan.yaml" = copy (workflow "plan");
-              ".github/workflows/apply.yaml" = copy (workflow "apply");
-              ".github/renovate.json" = copy renovateFile;
-              ".semgrep/tf" = copy (factory.semgrep.rulesDir + "/tf");
-              ".semgrep/tests/tf" = copy (factory.semgrep.test.fixturesDir + "/tf");
+              ".github/renovate.json" = copy factory.renovate.configFile;
+              ".github/workflows/renovate.yaml" = copy factory.github.workflows.renovate.configFile;
               ".semgrep/packs/typescript.yaml" = copy factory.semgrep.packs.typescript;
-              ".semgrep/packs/terraform.yaml" = copy factory.semgrep.packs.terraform;
               ".semgrep/packs/github-actions.yaml" = copy factory.semgrep.packs.github-actions;
               ".semgrepignore" = copy factory.semgrep.ignoreFile;
             };

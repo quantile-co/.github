@@ -52,13 +52,6 @@ switch (action) {
         run("test-semgrep", [], { SEMGREP_TESTS_DIR: ".semgrep/tests" });
       run(command);
     }
-    run("check-terraform-nonempty", ["tf"]);
-    for (const command of [
-      "check-terraform-format",
-      "check-terraform",
-      "check-tflint",
-    ])
-      run(command, [], { TF_DIR: "tf" });
     run("pnpm", ["exec", "tsc", "--noEmit"]);
     run("pnpm", [
       "exec",
@@ -75,7 +68,6 @@ switch (action) {
     break;
   case "fix":
     run("factory-files", ["write"]);
-    run("fix-terraform", [], { TF_DIR: "tf" });
     for (const command of [
       "fix-nixfmt",
       "fix-shfmt",

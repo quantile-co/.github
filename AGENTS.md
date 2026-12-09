@@ -14,7 +14,5 @@ pointers to repository entry points. Keep policies, runbooks and session notes o
 - [flake.nix](flake.nix): Factory input, packages and development files.
 - [package.json](package.json): workspace tasks.
 - [apps/repo/](apps/repo/): repository checks, fixes and tests.
-- [apps/github/](apps/github/): protected saved-plan workflow entry points.
 - [.agents/](.agents/): Factory-managed Amp orb setup and resume hooks.
-- [tf/](tf/): this repository's deployment root.
-- [.github/workflows/](.github/workflows/): CI and protected deployment workflows.
+- [.github/workflows/](.github/workflows/): CI and Renovate workflows.

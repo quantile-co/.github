@@ -9,9 +9,7 @@
     "check": "pnpm run build && TURBO_CACHE=\"${TURBO_CACHE:-local:rw}\" turbo run check",
     "fix": "pnpm --filter @quantile-co/github-repo-cli fix",
     "test": "pnpm run check && TURBO_CACHE=\"${TURBO_CACHE:-local:rw}\" turbo run test",
-    "github:test": "pnpm test",
-    "github:plan": "tsx apps/github/cli.ts plan",
-    "github:apply": "tsx apps/github/cli.ts apply"
+    "github:test": "pnpm test"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.8",
