@@ -8,7 +8,7 @@ const { SONAR_HOST_URL, SONAR_TOKEN, ...repoEnv } = process.env;
 
 function run(
   command: string,
-  args: string[] = [],
+  args: readonly string[] = [],
   extra: NodeJS.ProcessEnv = {},
 ) {
   const result = spawnSync(command, args, {
@@ -24,6 +24,8 @@ function run(
   if (result.status !== 0) process.exit(result.status ?? 1);
 }
 
+// Oxlint lints the scripts and Oxfmt formats them and the JSON manifests.
+const javascript = ["apps", "package.json", "tsconfig.json", "turbo.json"];
 const [action, ...args] = process.argv.slice(2);
 if (args.length) throw new Error("Unexpected repository task arguments");
 switch (action) {
@@ -53,17 +55,8 @@ switch (action) {
       run(command);
     }
     run("pnpm", ["exec", "tsc", "--noEmit"]);
-    run("pnpm", [
-      "exec",
-      "biome",
-      "check",
-      "--error-on-warnings",
-      "apps",
-      "package.json",
-      "tsconfig.json",
-      "turbo.json",
-      "biome.json",
-    ]);
+    run("pnpm", ["exec", "oxlint", ...javascript]);
+    run("pnpm", ["exec", "oxfmt", "--check", ...javascript]);
     run("check-sonarqube", [], { SONAR_HOST_URL, SONAR_TOKEN });
     break;
   case "fix":
@@ -75,18 +68,8 @@ switch (action) {
       "fix-editorconfig-eof",
     ])
       run(command);
-    run("pnpm", [
-      "exec",
-      "biome",
-      "check",
-      "--write",
-      "--error-on-warnings",
-      "apps",
-      "package.json",
-      "tsconfig.json",
-      "turbo.json",
-      "biome.json",
-    ]);
+    run("pnpm", ["exec", "oxlint", "--fix", ...javascript]);
+    run("pnpm", ["exec", "oxfmt", "--write", ...javascript]);
     break;
   case "test":
     run("check-vale", ["README.md", "profile/README.md"]);

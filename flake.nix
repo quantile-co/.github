@@ -2,7 +2,7 @@
   description = "Quantile organization profile";
 
   inputs = {
-    factory.url = "github:quantile-co/factory/9cde16754f7dd283280d9ea6e521cff82bccc555";
+    factory.url = "github:quantile-co/factory/e35825672cc216e438f9870863c096f2b2da4731";
     nixpkgs.follows = "factory/nixpkgs";
   };
 
@@ -92,7 +92,6 @@
               ];
             };
             files.entries = {
-              ".biome/no-literal-type-assertions.grit" = copy factory.biome.literalAssertionsPluginFile;
               ".semgrep/typescript" = copy (factory.semgrep.rulesDir + "/typescript");
               ".semgrep/tests/typescript" = copy (factory.semgrep.test.fixturesDir + "/typescript");
               "sonar-project.properties" = copy (
@@ -124,6 +123,7 @@
               ".envrc" = copy factory.direnv.configFile;
               ".agents/setup" = copy factory.amp.setupFile;
               ".agents/resume" = copy factory.amp.resumeFile;
+              ".amp/plugins/factory.js" = copy factory.amp.pluginFile;
               ".husky/pre-push" = copy factory.husky.prePushFile;
               ".editorconfig" = copy factory.editorconfig.configFile;
               ".editorconfig-checker.json" = copy factory.editorconfig.checker.configFile;
@@ -143,7 +143,9 @@
               ".vale.ini" = copy factory.vale.configFile;
               ".vale" = copy factory.vale.stylesDirectory;
               ".yamllint.yaml" = copy factory.yamllint.configFile;
-              "biome.json" = copy factory.biome.configFile;
+              ".oxlintrc.json" = copy factory.oxlint.configFile;
+              ".oxlint/plugin.ts" = copy factory.oxlint.pluginFile;
+              ".oxfmtrc.json" = copy factory.oxfmt.configFile;
               "tsconfig.json" = copy (
                 factory.typescript.withOverrides {
                   compilerOptions = {
