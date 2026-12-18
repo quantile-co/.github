@@ -2,7 +2,7 @@
   "name": "@quantile-co/github",
   "private": true,
   "type": "module",
-  "packageManager": "pnpm@12.9.0",
+  "packageManager": "pnpm@12.29.0",
   "scripts": {
     "prepare": "husky",
     "build": "TURBO_CACHE=\"${TURBO_CACHE:-local:rw}\" turbo run build",
