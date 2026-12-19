@@ -9,10 +9,12 @@
     "check": "pnpm run build && TURBO_CACHE=\"${TURBO_CACHE:-local:rw}\" turbo run check",
     "fix": "pnpm --filter @quantile-co/github-repo-cli fix",
     "test": "pnpm run check && TURBO_CACHE=\"${TURBO_CACHE:-local:rw}\" turbo run test",
-    "github:test": "pnpm test"
+    "github:test": "pnpm test",
+    "github:code-quality": "factory-github code-quality"
   },
   "devDependencies": {
     "@oxlint/plugins": "1.97.0",
+    "@quantile-co/factory": "0.1.0",
     "@types/node": "26.6.12",
     "husky": "9.1.7",
     "oxfmt": "0.82.0",

@@ -2,7 +2,7 @@
   description = "Quantile organization profile";
 
   inputs = {
-    factory.url = "github:quantile-co/factory/a797e1bfc5a50202aa0d27d98b5e5074be0e9ee9";
+    factory.url = "github:quantile-co/factory/15f1743cd48b3b1c124cbd7071e4598467e795c5";
     nixpkgs.follows = "factory/nixpkgs";
   };
 
@@ -31,7 +31,6 @@
             github.workflows.context = "public";
             flake.packages = {
               direnv = pkgs.direnv;
-              github-code-quality = factory.github.codeQuality.package;
               renovate = factory.renovate.package;
             };
             flake.devShell = {
