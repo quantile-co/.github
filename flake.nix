@@ -2,7 +2,7 @@
   description = "Quantile organization profile";
 
   inputs = {
-    factory.url = "github:quantile-co/factory/45aa6c240f8eb2fffa65acfbd7968a832e3c7b79";
+    factory.url = "github:quantile-co/factory/9d445f20592b58f544d7ea3706c33607b18bb0e7";
     nixpkgs.follows = "factory/nixpkgs";
   };
 
@@ -78,7 +78,6 @@
                 factory.actionlint.check.package
                 factory.semgrep.test.package
                 factory.semgrep.check.package
-                factory.sonarqube.check.package
                 factory.trivy.check.package
                 factory.typos.check.package
                 factory.vale.check.package
@@ -94,12 +93,6 @@
             files.entries = {
               ".semgrep/typescript" = copy (factory.semgrep.rulesDir + "/typescript");
               ".semgrep/tests/typescript" = copy (factory.semgrep.test.fixturesDir + "/typescript");
-              "sonar-project.properties" = copy (
-                factory.sonarqube.withProject {
-                  projectKey = "quantile-co_.github";
-                  roots = [ "apps" ];
-                }
-              );
               "README.md" = {
                 source = factory.readme.withProject {
                   name = "Quantile organization profile";
