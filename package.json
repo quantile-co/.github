@@ -6,15 +6,16 @@
   "scripts": {
     "prepare": "husky",
     "build": "TURBO_CACHE=\"${TURBO_CACHE:-local:rw}\" turbo run build",
-    "check": "pnpm run build && TURBO_CACHE=\"${TURBO_CACHE:-local:rw}\" turbo run check",
-    "fix": "pnpm --filter @quantile-co/github-repo-cli fix",
+    "check": "TURBO_CACHE=\"${TURBO_CACHE:-local:rw}\" turbo run check && factory-repo check",
+    "fix": "factory-repo fix",
     "test": "pnpm run check && TURBO_CACHE=\"${TURBO_CACHE:-local:rw}\" turbo run test",
-    "github:test": "pnpm test",
+    "github:check": "factory-github check",
+    "github:test": "factory-github test",
     "github:code-quality": "factory-github code-quality"
   },
   "devDependencies": {
     "@oxlint/plugins": "1.97.0",
-    "@quantile-co/factory": "0.1.0",
+    "@quantile-co/factory": "0.2.0",
     "@types/node": "26.6.12",
     "husky": "9.1.7",
     "oxfmt": "0.82.0",
@@ -22,7 +23,6 @@
     "oxlint-tsgolint": "7.0.2009",
     "tsx": "4.23.15",
     "turbo": "2.11.14",
-    "typescript": "7.0.2",
-    "vite": "8.4.2"
+    "typescript": "7.0.2"
   }
 }

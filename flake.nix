@@ -2,7 +2,7 @@
   description = "Quantile organization profile";
 
   inputs = {
-    factory.url = "github:quantile-co/factory/15f1743cd48b3b1c124cbd7071e4598467e795c5";
+    factory.url = "github:quantile-co/factory/7ec1b1f7807f5305549c9146dc2e650c219d9308";
     nixpkgs.follows = "factory/nixpkgs";
   };
 
@@ -66,27 +66,11 @@
                 factory.langfuse.package
                 factory.prek.package
                 factory.prek.tools.package
-                factory.prek.check.package
-                factory.nixfmt.check.package
-                factory.deadnix.check.package
-                factory.statix.check.package
-                factory.editorconfig.check.package
-                factory.shellcheck.check.package
-                factory.shfmt.check.package
-                factory.markdownlint-cli2.check.package
-                factory.actionlint.check.package
-                factory.semgrep.test.package
-                factory.semgrep.check.package
-                factory.trivy.check.package
-                factory.typos.check.package
-                factory.vale.check.package
-                factory.yamllint.check.package
-                factory.taplo.check.package
-                factory.taplo.format.package
-                factory.nixfmt.fix.package
-                factory.shfmt.fix.package
-                factory.taplo.fix.package
-                factory.editorconfig.fix.package
+                factory.nixfmt.package
+                factory.deadnix.package
+                factory.statix.package
+                factory.editorconfig.checker.package
+                factory.markdownlint-cli2.package
               ];
             };
             files.entries = {
@@ -115,7 +99,7 @@
               ".envrc" = copy factory.direnv.configFile;
               ".agents/setup" = copy factory.amp.setupFile;
               ".agents/resume" = copy factory.amp.resumeFile;
-              ".amp/plugins/factory.js" = copy factory.amp.pluginFile;
+              ".amp/plugins/factory.ts" = copy factory.amp.pluginFile;
               ".husky/pre-push" = copy factory.husky.prePushFile;
               ".editorconfig" = copy factory.editorconfig.configFile;
               ".editorconfig-checker.json" = copy factory.editorconfig.checker.configFile;
@@ -146,7 +130,7 @@
                     allowImportingTsExtensions = true;
                     types = [ "node" ];
                   };
-                  include = [ "apps/**/*.ts" ];
+                  include = [ ".amp/plugins/*.ts" ];
                   exclude = [
                     "**/dist/**"
                     "**/node_modules/**"

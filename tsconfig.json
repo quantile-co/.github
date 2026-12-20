@@ -10,5 +10,5 @@
     "types": ["node"]
   },
   "exclude": ["**/dist/**", "**/node_modules/**"],
-  "include": ["apps/**/*.ts"]
+  "include": [".amp/plugins/*.ts"]
 }

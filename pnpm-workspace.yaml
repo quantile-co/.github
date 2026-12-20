@@ -1,7 +1,7 @@
 allowBuilds:
   esbuild: false
 minimumReleaseAgeExclude:
-  - '@quantile-co/factory@0.1.0'
+  - '@quantile-co/factory@0.2.0'
 packages:
   - apps/*
 verifyDepsBeforeRun: false
