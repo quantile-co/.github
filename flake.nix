@@ -2,7 +2,7 @@
   description = "Quantile organization profile";
 
   inputs = {
-    factory.url = "github:quantile-co/factory/c5f5bbcaf986704d3fe10e04408a004689127d49";
+    factory.url = "github:quantile-co/factory/4ddaf5ee158d007e6b2d4acb00a8b37b113f6ada";
     nixpkgs.follows = "factory/nixpkgs";
   };
 
@@ -31,7 +31,6 @@
               publicKey = "quantile-co-cache-1:BTf3y3kWIqF9UNZxQa4DeLAnYLHqnHDKhTPPeKbo8bg=";
               signingSecret = "sec_nbsm8f42nk";
             };
-            github.workflows.context = "public";
             flake.packages = {
               direnv = pkgs.direnv;
               renovate = factory.renovate.package;
@@ -47,7 +46,7 @@
                 pkgs.git-lfs
                 pkgs.jq
                 pkgs.nix
-                pkgs.nodejs_24
+                pkgs.nodejs_26
                 pkgs.pnpm
                 pkgs.gh
                 pkgs.namespace-cli
