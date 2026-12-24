@@ -2,7 +2,7 @@
   description = "Quantile organization profile";
 
   inputs = {
-    factory.url = "github:quantile-co/factory/dbe8dc0c98f26b356f9c9c922d76a9d7f0a73177";
+    factory.url = "github:quantile-co/factory/acea4180084202956b44ab0f4c2cfcb6fd3f5682";
     nixpkgs.follows = "factory/nixpkgs";
   };
 
@@ -27,7 +27,7 @@
         in
         {
           quantile-co.factory = {
-            # Workflow steps run Factory's GitHub package from this pinned revision.
+            # Workflow steps run Factory's Worker from this pinned revision.
             github.workflows.source = inputs.factory;
             nixcache = {
               publicKey = "quantile-co-cache-1:BTf3y3kWIqF9UNZxQa4DeLAnYLHqnHDKhTPPeKbo8bg=";
@@ -142,9 +142,10 @@
                 }
               );
               ".github/actionlint.yaml" = copy factory.actionlint.configFile;
-              ".github/check-squared.json" = copy factory.check-squared.configFile;
+              ".github/check.json" = copy factory.check.configFile;
+              ".github/check-squared.json" = copy factory.check.configFile;
               ".github/workflows/check.yaml" = copy factory.github.workflows.check.configFile;
-              ".github/workflows/github.yaml" = copy factory.github.workflows.github.configFile;
+              ".github/workflows/audit.yaml" = copy factory.github.workflows.audit.configFile;
               ".github/workflows/test.yaml" = copy factory.github.workflows.test.configFile;
               ".github/renovate.json" = copy factory.renovate.configFile;
               ".github/workflows/renovate.yaml" = copy factory.github.workflows.renovate.configFile;
