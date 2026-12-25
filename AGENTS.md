@@ -13,6 +13,6 @@ pointers to repository entry points. Keep policies, runbooks and session notes o
 - [.envrc](.envrc): trusted direnv entry into the pinned shell.
 - [flake.nix](flake.nix): Factory input, packages and development files.
 - [package.json](package.json): workspace tasks.
-- [apps/repo/](apps/repo/): repository checks, fixes and tests.
+- [factory.json](factory.json): the checks `factory check` runs.
 - [.agents/](.agents/): Factory-managed Amp orb setup and resume hooks.
 - [.github/workflows/](.github/workflows/): CI and Renovate workflows.

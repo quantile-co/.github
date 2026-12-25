@@ -2,7 +2,7 @@
   description = "Quantile organization profile";
 
   inputs = {
-    factory.url = "github:quantile-co/factory/cfdb2435ea829af024fa71cb0194bf862b08b1fe";
+    factory.url = "github:quantile-co/factory/ebf3f676ac0b42a7d5f542eecd77e2a8364feb46";
     nixpkgs.follows = "factory/nixpkgs";
   };
 
