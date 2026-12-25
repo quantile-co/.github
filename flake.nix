@@ -2,7 +2,7 @@
   description = "Quantile organization profile";
 
   inputs = {
-    factory.url = "github:quantile-co/factory/acea4180084202956b44ab0f4c2cfcb6fd3f5682";
+    factory.url = "github:quantile-co/factory/cfdb2435ea829af024fa71cb0194bf862b08b1fe";
     nixpkgs.follows = "factory/nixpkgs";
   };
 
@@ -10,11 +10,8 @@
     inputs:
     let
       lib = inputs.nixpkgs.lib;
-      systems = [
-        "x86_64-linux"
-        "aarch64-linux"
-        "aarch64-darwin"
-      ];
+      # Linux x64 only for now, the one platform Factory's binaries target.
+      systems = [ "x86_64-linux" ];
       project =
         { config, pkgs, ... }:
         let
@@ -27,18 +24,15 @@
         in
         {
           quantile-co.factory = {
-            # Workflow steps run Factory's Worker from this pinned revision.
-            github.workflows.source = inputs.factory;
-            nixcache = {
-              publicKey = "quantile-co-cache-1:BTf3y3kWIqF9UNZxQa4DeLAnYLHqnHDKhTPPeKbo8bg=";
-              signingSecret = "sec_nbsm8f42nk";
-            };
             flake.packages = {
               direnv = pkgs.direnv;
               renovate = factory.renovate.package;
             };
             flake.devShell = {
-              inherit (factory.files) shellHook;
+              shellHook = lib.concatStringsSep "\n" [
+                factory.files.shellHook
+                factory.amp.nixcache.shellHook
+              ];
               packages = [
                 pkgs.bash
                 pkgs.coreutils
@@ -63,16 +57,14 @@
                 pkgs.vale
                 pkgs.yamllint
                 agents.amp
-                factory.amp.nixcache.package
                 agents.hunk
                 pkgs.clickhouse
                 factory.clickhousectl.package
                 factory.langfuse.package
-                factory.prek.package
-                factory.prek.tools.package
-                factory.nixfmt.package
-                factory.deadnix.package
-                factory.statix.package
+                pkgs.commitizen
+                pkgs.nixfmt
+                pkgs.deadnix
+                pkgs.statix
                 factory.editorconfig.checker.package
                 factory.markdownlint-cli2.package
               ];
@@ -99,6 +91,10 @@
                 source = factory.turbo.configFile;
                 mode = "seed";
               };
+              "factory.json" = {
+                source = factory.flake.factoryJsonFile;
+                mode = "seed";
+              };
               ".gitignore" = copy factory.git.ignoreFile;
               ".envrc" = copy factory.direnv.configFile;
               ".agents/setup" = copy factory.amp.setupFile;
@@ -108,7 +104,6 @@
               ".editorconfig" = copy factory.editorconfig.configFile;
               ".editorconfig-checker.json" = copy factory.editorconfig.checker.configFile;
               ".markdownlint-cli2.jsonc" = copy factory.markdownlint-cli2.configFile;
-              ".pre-commit-config.yaml" = copy factory.prek.configFile;
               ".gitleaks.toml" = copy factory.gitleaks.configFile;
               ".cz.toml" = copy factory.commitizen.configFile;
               ".shellcheckrc" = copy factory.shellcheck.configFile;
@@ -142,8 +137,6 @@
                 }
               );
               ".github/actionlint.yaml" = copy factory.actionlint.configFile;
-              ".github/check.json" = copy factory.check.configFile;
-              ".github/check-squared.json" = copy factory.check.configFile;
               ".github/workflows/check.yaml" = copy factory.github.workflows.check.configFile;
               ".github/workflows/audit.yaml" = copy factory.github.workflows.audit.configFile;
               ".github/workflows/test.yaml" = copy factory.github.workflows.test.configFile;
