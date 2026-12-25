@@ -189,14 +189,14 @@ importers:
         specifier: 1.97.0
         version: 1.97.0
       '@quantile-co/factory-amp':
-        specifier: 0.9.0
-        version: 0.9.0
+        specifier: 0.9.1
+        version: 0.9.1
       '@quantile-co/factory-cli':
-        specifier: 0.9.0
-        version: 0.9.0
+        specifier: 0.9.1
+        version: 0.9.1
       '@quantile-co/factory-shared':
-        specifier: 0.9.0
-        version: 0.9.0
+        specifier: 0.9.1
+        version: 0.9.1
       '@types/node':
         specifier: 26.6.12
         version: 26.6.12
@@ -661,17 +661,17 @@ packages:
     resolution: {integrity: sha512-8gNwgIg89/v9asupdwKOOapwDbDBDsLO9h9YYGCbg7oUe6UECENHST/4r92L5kwOOR+y853P2SI190gWru4K4g==}
     engines: {node: ^12.22.0 || ^14.17.0 || >=16.0.0}
 
-  '@quantile-co/factory-amp@0.9.0':
-    resolution: {integrity: sha512-Qu0nx9SIIny5gaOa2H/V5YhlRJDhBQiz1ctU4OVvuRj+RyEC4saNln4vI7de74gqi9p8Kng+j3GfhMWmUl1/Zw==}
+  '@quantile-co/factory-amp@0.9.1':
+    resolution: {integrity: sha512-o+w/L1FFWqKRSDYlgcCWWEz6wAy6IwrHlzqW/ALiuhg2IhkTGhuaUDhNhk/TCkxCZOIzeAswR5mCWfQidNk4ow==}
 
-  '@quantile-co/factory-cli@0.9.0':
-    resolution: {integrity: sha512-4jCC4BgblfPePwLs30Jn9/GMWHJa50sFjd2Wfyy1srfTYDjOpE7YQZeDUr1lZwWJ5rA4xjuFiqHnncpXTLJ0bA==}
+  '@quantile-co/factory-cli@0.9.1':
+    resolution: {integrity: sha512-3wFSdmHmF5wkyNXqVbyyyh8TVHR/r3XESgbsDY6Z76KBcP2yFbZjdwRZ3WxCRcSseI3fUMEV3xPbPePz7WABdw==}
     cpu: [x64]
     os: [linux]
     hasBin: true
 
-  '@quantile-co/factory-shared@0.9.0':
-    resolution: {integrity: sha512-p3EQor/ZkxgacodwEy9Ipcf4Fpmm28ki6EOU8T7pW5eVhTePz0aoLB5TJ44fcZr5+09QYMcZzUX9g3/lTZTtSg==}
+  '@quantile-co/factory-shared@0.9.1':
+    resolution: {integrity: sha512-J/6A3OrEXPPmlhxa6R+e7tP2Bc7bltTDirw0pPFPnJfhwx9W0pL8AGj/OWCEKAKfDxkQDIdiqHf9UC+GfwoCRg==}
     engines: {node: 26.x}
 
   '@turbo/darwin-64@2.11.14':
@@ -1133,11 +1133,11 @@ snapshots:
 
   '@oxlint/plugins@1.97.0': {}
 
-  '@quantile-co/factory-amp@0.9.0': {}
+  '@quantile-co/factory-amp@0.9.1': {}
 
-  '@quantile-co/factory-cli@0.9.0': {}
+  '@quantile-co/factory-cli@0.9.1': {}
 
-  '@quantile-co/factory-shared@0.9.0': {}
+  '@quantile-co/factory-shared@0.9.1': {}
 
   '@turbo/darwin-64@2.11.14':
     optional: true

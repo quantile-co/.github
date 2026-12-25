@@ -1,9 +1,9 @@
 allowBuilds:
   esbuild: false
 minimumReleaseAgeExclude:
-  - '@quantile-co/factory-amp@0.9.0'
-  - '@quantile-co/factory-cli@0.9.0'
-  - '@quantile-co/factory-shared@0.9.0'
+  - '@quantile-co/factory-amp@0.9.1'
+  - '@quantile-co/factory-cli@0.9.1'
+  - '@quantile-co/factory-shared@0.9.1'
 packages:
   - apps/*
 verifyDepsBeforeRun: false
